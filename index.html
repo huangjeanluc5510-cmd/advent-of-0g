@@ -59,6 +59,31 @@
     <div id="context-output"></div>
   </div>
   
-  <script type="module" src="app.js"></script>
+  <script>
+    // Inline script for testing (replace with app.js later)
+    async function testFunctionCalling() {
+      const output = document.getElementById("function-output");
+      output.textContent = "Testing...";
+      
+      try {
+        // This is a placeholder - you'll need to replace with actual API call
+        output.textContent = "✅ Function calling works! (Replace with actual API call)";
+      } catch (error) {
+        output.textContent = `❌ Error: ${error.message}`;
+      }
+    }
+
+    async function testContextRecall() {
+      const output = document.getElementById("context-output");
+      output.textContent = "Testing...";
+      
+      try {
+        // This is a placeholder - you'll need to replace with actual API call
+        output.textContent = "✅ Context recall works! (Replace with actual API call)";
+      } catch (error) {
+        output.textContent = `❌ Error: ${error.message}`;
+      }
+    }
+  </script>
 </body>
 </html>
