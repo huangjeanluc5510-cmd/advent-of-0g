@@ -1,8 +1,9 @@
 import OpenAI from "openai";
 
+// Create the 0G client
 const client = new OpenAI({
   baseURL: "https://router-api.0g.ai/v1",
-  apiKey: process.env.ZG_API_KEY, // For client-side, you'll need a proxy
+  apiKey: process.env.ZG_API_KEY, // This will be set in Vercel environment variables
   defaultHeaders: { "X-0G-Source-Id": "advent-of-0g" },
 });
 
