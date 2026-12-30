@@ -2,69 +2,61 @@ import OpenAI from "openai";
 
 const client = new OpenAI({
   baseURL: "https://router-api.0g.ai/v1",
-  apiKey: process.env.ZG_API_KEY,
+  apiKey: process.env.ZG_API_KEY, // For client-side, you'll need a proxy
   defaultHeaders: { "X-0G-Source-Id": "advent-of-0g" },
 });
 
-// --- Function Calling (Day 6) ---
 async function testFunctionCalling() {
-  console.log("\n📦 Testing Function Calling...\n");
+  const output = document.getElementById("function-output");
+  output.textContent = "Testing...";
   
-  const res = await client.chat.completions.create({
-    model: "0gm-2.0",
-    messages: [{ role: "user", content: "Add a scarf for my sister to the gift list." }],
-    tools: [{
-      type: "function",
-      function: {
-        name: "add_to_gift_list",
-        description: "Add a gift idea for a person",
-        parameters: {
-          type: "object",
-          properties: { person: { type: "string" }, gift: { type: "string" } },
-          required: ["person", "gift"],
+  try {
+    const res = await client.chat.completions.create({
+      model: "0gm-2.0",
+      messages: [{ role: "user", content: "Add a scarf for my sister to the gift list." }],
+      tools: [{
+        type: "function",
+        function: {
+          name: "add_to_gift_list",
+          description: "Add a gift idea for a person",
+          parameters: {
+            type: "object",
+            properties: { person: { type: "string" }, gift: { type: "string" } },
+            required: ["person", "gift"],
+          },
         },
-      },
-    }],
-  });
+      }],
+    });
 
-  const toolCall = res.choices[0].message.tool_calls[0];
-  const args = JSON.parse(toolCall.function.arguments);
-  
-  console.log(`✅ Function called: ${toolCall.function.name}`);
-  console.log(`   Arguments: person="${args.person}", gift="${args.gift}"`);
-  
-  // Execute the function
-  add_to_gift_list(args.person, args.gift);
+    const toolCall = res.choices[0].message.tool_calls[0];
+    const args = JSON.parse(toolCall.function.arguments);
+    
+    output.textContent = `✅ Function called: ${toolCall.function.name}\n   Arguments: person="${args.person}", gift="${args.gift}"`;
+  } catch (error) {
+    output.textContent = `❌ Error: ${error.message}`;
+  }
 }
 
-function add_to_gift_list(person, gift) {
-  console.log(`   🎁 Added "${gift}" to ${person}'s gift list.`);
-}
-
-// --- Context Recall (Day 7) ---
 async function testContextRecall() {
-  console.log("\n🧠 Testing Context Recall...\n");
+  const output = document.getElementById("context-output");
+  output.textContent = "Testing...";
   
-  const res = await client.chat.completions.create({
-    model: "0gm-2.0",
-    messages: [
-      { role: "user", content: "I want a scarf for my sister." },
-      { role: "assistant", content: "Got it! A scarf for your sister." },
-      { role: "user", content: "What was my Christmas wish? Quote my words." },
-    ],
-  });
+  try {
+    const res = await client.chat.completions.create({
+      model: "0gm-2.0",
+      messages: [
+        { role: "user", content: "I want a scarf for my sister." },
+        { role: "assistant", content: "Got it! A scarf for your sister." },
+        { role: "user", content: "What was my Christmas wish? Quote my words." },
+      ],
+    });
 
-  console.log(`📝 Model's response:`);
-  console.log(`   "${res.choices[0].message.content}"`);
+    output.textContent = `📝 Model's response:\n   "${res.choices[0].message.content}"`;
+  } catch (error) {
+    output.textContent = `❌ Error: ${error.message}`;
+  }
 }
 
-// --- Main ---
-(async () => {
-  console.log("🎄 Advent of 0G Challenge - Day 6 & 7 Demo");
-  console.log("==========================================\n");
-  
-  await testFunctionCalling();
-  await testContextRecall();
-  
-  console.log("\n✅ All tests passed!");
-})();
+// Make functions available globally for the HTML buttons
+window.testFunctionCalling = testFunctionCalling;
+window.testContextRecall = testContextRecall;

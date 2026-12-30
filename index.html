@@ -4,9 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Advent of 0G Challenge</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    .section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #output {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      min-height: 50px;
+    }
+  </style>
 </head>
 <body>
-  <h1>Advent of 0G Challenge</h1>
-  <p>Your app is working!</p>
+  <h1>🎄 Advent of 0G Challenge</h1>
+  
+  <div class="section">
+    <h2>📦 Function Calling (Day 6)</h2>
+    <button onclick="testFunctionCalling()">Test Function Calling</button>
+    <div id="function-output"></div>
+  </div>
+  
+  <div class="section">
+    <h2>🧠 Context Recall (Day 7)</h2>
+    <button onclick="testContextRecall()">Test Context Recall</button>
+    <div id="context-output"></div>
+  </div>
+  
+  <script type="module" src="app.js"></script>
 </body>
 </html>
